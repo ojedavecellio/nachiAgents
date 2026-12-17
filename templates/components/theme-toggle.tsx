@@ -22,7 +22,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="glass-nav silver-rim pill inline-flex h-10 items-center px-4 text-sm text-foreground"
+      className="inline-flex h-10 cursor-pointer items-center px-2 text-[13px] text-white/45 transition-colors duration-[180ms] hover:text-white"
     >
       {theme === "dark" ? "Claro" : "Oscuro"}
     </button>

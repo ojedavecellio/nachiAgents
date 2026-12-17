@@ -1,80 +1,110 @@
 /*
-  Tokens nachi-style. Importar despues de tailwindcss, desde app/globals.css:
+  Tokens nachi-style, base Resto (ojedavecellio/resto).
+  Importar despues de tailwindcss, desde app/globals.css:
   @import "../styles/nachi.css";
-  Claro: <html data-theme="light">.
+  Resto es solo oscuro. Un tema claro solo si el proyecto lo define
+  en PROJECT_MEMORY.md.
+  Base fija: negro y grises, Geist, springs y vidrio solo en capas
+  flotantes. Acento: uno por app, lo define cada proyecto pisando
+  --accent despues de este import.
 */
 
 :root {
-  --bg: #07080a;
-  --bg-elevated: #0e1014;
-  --fg: #f2f2f0;
-  --muted: color-mix(in srgb, var(--fg) 55%, transparent);
-  --faint: color-mix(in srgb, var(--fg) 28%, transparent);
-  --glass-bg: rgba(255, 255, 255, 0.07);
-  --glass-bg-strong: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --silver-deep: #626b74;
-  --silver-mid: #9aa4ae;
-  --silver: #d7dee4;
-  --silver-bright: #f7f8f9;
-  --silver-glint: rgba(255, 255, 255, 0.7);
-  --silver-glow: rgba(214, 222, 228, 0.22);
-  --glass-rim: linear-gradient(
-    155deg,
-    rgba(247, 248, 249, 0.88) 0%,
-    rgba(154, 164, 174, 0.18) 34%,
-    rgba(247, 248, 249, 0.55) 58%,
-    rgba(98, 107, 116, 0.5) 100%
-  );
-  --glow: rgba(198, 208, 216, 0.16);
-  --radius-pill: 9999px;
-  --radius-card: 1rem;
-  --radius-bar: 1.5rem;
-  --radius-control: 0.75rem;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.18);
-  --motion-fast: 180ms;
-  --motion-base: 280ms;
-  --motion-slow: 520ms;
-  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  color-scheme: dark;
-}
+  /* Color */
+  --bg: #000000;
+  --surface-panel: #050505;
+  --bg-elevated: var(--surface-panel);
+  --text: #ffffff;
+  --fg: var(--text);
+  --text-strong: rgba(255, 255, 255, 0.8);
+  --text-body: rgba(255, 255, 255, 0.7);
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --muted: var(--text-muted);
+  --text-faint: rgba(255, 255, 255, 0.45);
+  --faint: var(--text-faint);
+  --text-label: rgba(255, 255, 255, 0.4);
+  --text-faintest: rgba(255, 255, 255, 0.35);
+  --border: rgba(255, 255, 255, 0.15);
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --fill-subtle: rgba(255, 255, 255, 0.045);
+  --scrim: rgba(0, 0, 0, 0.7);
+  --chip-bg: rgba(0, 0, 0, 0.55);
+  --btn-primary-bg: #ffffff;
+  --btn-primary-bg-hover: #ededed;
+  --btn-primary-text: #000000;
+  --dot-lived: #ffffff;
+  --dot-left: #333333;
+  --focus: rgba(255, 255, 255, 0.7);
 
-:root[data-theme="light"] {
-  --bg: #f4f4f2;
-  --bg-elevated: #ffffff;
-  --fg: #0c0d10;
-  --muted: color-mix(in srgb, var(--fg) 58%, transparent);
-  --faint: color-mix(in srgb, var(--fg) 30%, transparent);
-  --glass-bg: rgba(255, 255, 255, 0.42);
-  --glass-bg-strong: rgba(255, 255, 255, 0.62);
-  --glass-border: rgba(255, 255, 255, 0.7);
-  --silver-deep: #6a737c;
-  --silver-mid: #96a0a9;
-  --silver: #d4dbe1;
-  --silver-bright: #fcfcfd;
-  --silver-glint: rgba(255, 255, 255, 0.95);
-  --silver-glow: rgba(120, 132, 144, 0.14);
-  --glass-rim: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(168, 176, 184, 0.45) 38%,
-    rgba(255, 255, 255, 0.85) 68%,
-    rgba(122, 132, 142, 0.4) 100%
-  );
-  --glow: rgba(90, 104, 118, 0.07);
-  --shadow-sm: 0 1px 2px rgba(20, 24, 28, 0.08);
-  color-scheme: light;
+  /*
+    Acento unico de la app. Por default es blanco: la base queda en
+    negro y grises hasta que el proyecto elige su color.
+    Cada proyecto define uno solo, por ejemplo en app/globals.css:
+      :root { --accent: <el color de esta app>; }
+  */
+  --accent: #ffffff;
+
+  /* Alias de v2 para repos que ya usan estos nombres. Sin plata. */
+  --silver: var(--text-body);
+  --silver-mid: var(--text-muted);
+  --silver-bright: var(--text);
+  --glow: rgba(255, 255, 255, 0.055);
+
+  /* Radios */
+  --radius-btn: 8px;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+
+  /* Sombras: solo el panel proyecta sombra */
+  --shadow-panel: 0 30px 90px rgba(0, 0, 0, 0.72);
+  --shadow-sm: none;
+
+  /* Espaciado */
+  --space-x: 24px;
+  --space-x-short: 20px;
+  --panel-max: 440px;
+  --intro-max: 26rem;
+  --intro-max-md: 34rem;
+  --btn-max: 20rem;
+  --tap-primary: 48px;
+  --tap-segment: 44px;
+
+  /* Movimiento */
+  --ease-soft-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease: var(--ease-soft-out);
+  --motion-fast: 180ms;
+  --motion-base: 380ms;
+  --motion-slow: 520ms;
+
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--bg);
   --color-elevated: var(--bg-elevated);
+  --color-panel: var(--surface-panel);
   --color-foreground: var(--fg);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
+  --color-dot-lived: var(--dot-lived);
+  --color-dot-left: var(--dot-left);
+  --color-btn-hover: var(--btn-primary-bg-hover);
+  --color-accent: var(--accent);
   --color-silver: var(--silver);
   --color-silver-mid: var(--silver-mid);
+  --radius-btn: 8px;
+  --radius-panel: 16px;
+  --shadow-panel: 0 30px 90px rgba(0, 0, 0, 0.72);
+  --ease-soft-out: cubic-bezier(0.16, 1, 0.3, 1);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg);
+  color-scheme: dark;
 }
 
 html,
@@ -85,72 +115,118 @@ body {
 
 body {
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .pill {
   border-radius: var(--radius-pill);
 }
 
-.silver-rim {
-  position: relative;
-  border: 1px solid transparent;
+/* Atmosfera de Resto: brillo central, vignette y grano. */
+.veil {
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 255, 255, 0.055), transparent 42%),
+    radial-gradient(ellipse at center, transparent 46%, rgba(0, 0, 0, 0.82) 100%);
 }
 
-.silver-rim::before {
+.veil::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--glass-rim);
-  pointer-events: none;
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-size: 160px 160px;
+}
+
+/*
+  Vidrio: solo en capas flotantes sobre el contenido (nav, panel,
+  bottom sheet, dialog, menu, popover, hint chip, barra sticky).
+  Nunca en cards de contenido ni en el fondo. Maximo dos capas de
+  vidrio visibles a la vez.
+*/
+.glass-panel {
+  background: rgba(12, 12, 12, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    var(--shadow-panel);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
 }
 
 .glass-nav {
-  background: rgba(255, 255, 255, 0.03);
-  box-shadow:
-    inset 0 1px 0 var(--silver-glint),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-}
-
-:root[data-theme="light"] .glass-nav {
-  background: rgba(255, 255, 255, 0.38);
-  box-shadow: inset 0 1px 0 var(--silver-glint);
-  -webkit-backdrop-filter: blur(16px) saturate(1.4);
-  backdrop-filter: blur(16px) saturate(1.4);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
 }
 
 .glass-chrome {
-  background: var(--glass-bg);
-  box-shadow:
-    inset 0 1px 0 var(--silver-glint),
-    0 8px 24px rgba(0, 0, 0, 0.18);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
-  backdrop-filter: blur(18px) saturate(1.35);
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(130%);
+}
+
+.glass-chip {
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-panel {
+    background: #050505;
+  }
+
+  .glass-nav,
+  .glass-chrome,
+  .glass-chip {
+    background: rgba(0, 0, 0, 0.85);
+  }
+}
+
+/* Clase de v2 que sigue por compatibilidad. Borde fino, sin plata. */
+.silver-rim {
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .mailto-glow {
-  color: var(--silver);
-  transition: color var(--motion-fast) var(--motion-ease),
-    text-shadow var(--motion-fast) var(--motion-ease);
+  color: var(--text-body);
+  transition: color var(--motion-fast) var(--motion-ease);
 }
 
 .mailto-glow:hover {
-  color: var(--silver-bright);
-  text-shadow: 0 0 16px var(--silver-glow);
+  color: var(--text);
 }
 
+/* Grano viejo de v2, por compatibilidad. La atmosfera usa .veil. */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

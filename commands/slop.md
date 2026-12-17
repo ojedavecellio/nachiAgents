@@ -7,10 +7,10 @@ Leé `nachi-style` si todavía no lo leíste en esta sesión. Después
 corrés estos greps en el repo, fuera de `node_modules`, `.git` y
 `.next`. Reportá archivo y línea. No arregles sin que Nacho lo pida.
 
-El vidrio no es slop por existir. Es slop si rompe las reglas:
-card de contenido, fondo de página, tres capas, borde violeta, neón,
-o `opacity: 0` en el hero. `glass-nav`, `glass-chrome`, `silver-rim`
-y `pill` en nav, pastilla, overlay o barra flotante están bien.
+El vidrio es parte de la base solo en capas flotantes. Es slop si
+está en una card de contenido, en el fondo, en todas las cards o en
+más de dos capas a la vez. `glass-panel`, `glass-nav`,
+`glass-chrome` y `glass-chip` en capas flotantes están bien.
 
 ```bash
 rg -n -e $'\u2014' -e $'\u2013' -g '!node_modules/**' -g '!.git/**' -g '!.next/**'
@@ -40,7 +40,10 @@ Salida, corta:
 
 **Slop:** cada hallazgo, con archivo y por qué cae en la lista.
 
-**Vidrio ok:** piezas que sí cumplen la receta, en una línea. Si no
-hay, no inventes la sección.
+**Acento:** cada app tiene un solo acento, `--accent`. Si ves más
+de un color de acento en la misma app, es hallazgo.
+
+**Vidrio ok:** piezas flotantes que sí cumplen la receta, en una
+línea. Si no hay, no inventes la sección.
 
 **No toqué:** dejá claro que no editaste nada.

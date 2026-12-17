@@ -6,7 +6,7 @@ type SiteFooterProps = {
   logo?: ReactNode;
   note?: string;
   email?: string;
-  /** Solo si el footer flota. El default es superficie sólida. */
+  /** Solo si el footer flota sobre el contenido: ahi va vidrio. */
   glass?: boolean;
 };
 
@@ -14,10 +14,8 @@ export function SiteFooter({ logo, note, email, glass = false }: SiteFooterProps
   return (
     <footer
       className={cn(
-        "mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-5 py-8 sm:px-8",
-        glass
-          ? "glass-chrome silver-rim rounded-3xl"
-          : "rounded-[1rem] bg-elevated",
+        "mx-auto flex w-full max-w-6xl items-center justify-between gap-6 px-6 py-8",
+        glass ? "glass-chrome rounded-[16px]" : "border-t border-white/10 bg-transparent",
       )}
     >
       <div>{logo}</div>

@@ -4,18 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-[transform,background-color,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground/45 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.97]",
+  "inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[8px] text-[15px] font-medium tracking-[-0.02em] transition-[transform,background-color,color] duration-[180ms] ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-[3px] focus-visible:outline-white/70 disabled:pointer-events-none disabled:opacity-40 active:scale-[0.985]",
   {
     variants: {
       variant: {
-        default: "bg-foreground text-background hover:bg-foreground/90",
+        default: "bg-white text-black hover:bg-[#ededed]",
         outline:
           "border border-foreground/15 bg-transparent text-foreground hover:bg-foreground/5",
-        ghost: "bg-transparent text-foreground hover:bg-foreground/5",
+        ghost:
+          "bg-transparent px-2 text-[13px] font-normal tracking-normal text-white/45 hover:text-white",
+        link: "bg-transparent px-2 text-[13px] font-normal tracking-normal text-white/45 hover:text-white",
       },
       size: {
-        default: "h-10 px-5",
-        sm: "h-8 px-3 text-[13px]",
+        default: "h-12 px-6",
+        sm: "h-10 px-4 text-[13px]",
         lg: "h-12 px-6",
         icon: "size-10",
       },

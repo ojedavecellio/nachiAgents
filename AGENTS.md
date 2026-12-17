@@ -62,15 +62,21 @@ estable. V10 (WebGPU) sigue en alpha: no en producción.
 
 ## nachi-style
 
-En una frase: sitios y apps tipo Apple, con vidrio solo donde flota,
-plata o neutros, mucho aire, tipografía clara y movimiento suave. La
-base sale de sladstudio.com. El detalle (tokens, tipo, una sola
-escala de radios y sombras, receta de vidrio, prohibiciones) está
-en la skill `nachi-style`.
+En una frase: la base visual es la app Resto de Nacho. Fondo negro
+puro, tipo blanco grande y apretado (Geist, peso medio), grises
+tranquilos en blanco a baja opacidad, atmósfera de brillo central,
+vignette y grano, y movimiento con springs. El detalle (tokens con
+valores exactos, tipo, radios, sombras, componentes, prohibiciones)
+está en la skill `nachi-style`.
 
-El vidrio está permitido cuando está bien hecho: chrome que flota
-(nav, pastilla, overlay, barra de contacto, control sobre foto o
-video). No decora cards ni el fondo de la página.
+Resto es solo oscuro. Base fija: negro y grises, Geist, movimiento
+con springs y vidrio solo en capas flotantes (nav, panel, diálogo,
+menú, hint chip, barras sticky). Nunca en cards de contenido ni en
+el fondo.
+
+El acento no es fijo: cada app elige **un solo** acento y lo define
+en `--accent` (default blanco) y en `PROJECT_MEMORY.md`. No hay una
+paleta de acentos obligatoria.
 
 La paleta de un proyecto se puede pisar en `PROJECT_MEMORY.md` si
 el brief lo pide (crema editorial, colores de app iOS, marca de un
@@ -82,8 +88,7 @@ es el look default y no es el Vercel UI SDK.
 
 ## Prohibiciones
 
-No van como default. Huelen a página hecha por IA. El vidrio sí,
-solo como chrome, con la receta de `nachi-style`.
+No van como default. Huelen a página hecha por IA.
 
 - Em dash o en dash en los textos que se ven.
 - Borde o raya de color en el canto izquierdo de una card común.
@@ -105,12 +110,16 @@ solo como chrome, con la receta de `nachi-style`.
 - Emojis en headings. "Unlock", "Elevate", "Seamless", "Effortless".
   Testimonios inventados.
 - Las franjas violeta y celeste del logo de slad. Son de esa marca.
+- Flechas o íconos adentro de botones.
+- Look Vercel (grillas o fondos blueprint, texto con degradé) o look
+  Fredy (acento rojo, tipografías de matriz de puntos, mascota de
+  puntos).
 
 ## Animaciones
 
-Curva: `cubic-bezier(0.22, 1, 0.36, 1)`. Rápido 180 ms. Normal
-280 ms. Lento 520 ms. Toque de un botón: 140 a 200 ms, escala 0.97
-o 0.95.
+Curva: la de Resto, `cubic-bezier(0.16, 1, 0.3, 1)`. Rápido 180 ms.
+Overlay 380 ms. Lento 520 ms. Toque de un botón: escala 0.985. Los
+springs de Resto están en la skill `nachi-style`.
 
 GSAP se escribe con `useGSAP` de `@gsap/react`. No uses
 `useLayoutEffect` + `gsap.context`.
@@ -244,7 +253,7 @@ Después de un cambio importante, actualizalo.
 
 Leé y seguí `.cursor/skills/<nombre>/SKILL.md`, y ejecutá.
 
-**Look, vidrio, componentes** → skill `nachi-style`. Chequeo de
+**Look, componentes** → skill `nachi-style` (base Resto). Chequeo de
 slop → `/slop`.
 
 **Auditoría** → skill `project-auditor`. Si es Next.js, después

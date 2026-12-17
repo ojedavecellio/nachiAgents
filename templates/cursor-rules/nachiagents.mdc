@@ -35,8 +35,8 @@ Leer y seguir el SKILL.md cuando la tarea encaje:
 - GSAP → skills oficiales (`gsap-react`, `gsap-scrolltrigger`, `gsap-timeline`, `gsap-core`, …). Instalar: `npx skills add greensock/gsap-skills`. Actualizar: `npx skills update`
 - Next APIs / cache → `npx skills add vercel/next.js` (no receta local)
 - Three.js / R3F → sin skill local. Docs actuales. No como adorno.
-- `nachi-style/` → look default: tokens, tipo, radios, vidrio permitido como chrome, prohibiciones. Reemplaza a hallmark
-- `glass-patterns/` → receta CSS del vidrio y `useGSAP`. No liquid glass
+- `nachi-style/` → look default, base Resto: tokens, tipo, radios, vidrio en capas flotantes, un acento por app, prohibiciones. Reemplaza a hallmark
+- `glass-patterns/` → vidrio solo en capas flotantes y `useGSAP`. No liquid glass
 - `slop/` → `/slop`: greps de la lista de prohibiciones
 - `vercel-ui/` → tokens Geist, solo si el proyecto lo pidió. No es el Vercel UI SDK ni el default
 - `og-images/` → Open Graph / social card. Trigger: "OG", "og:image", "social card", "imagen al compartir"
@@ -48,7 +48,7 @@ Leer y seguir el SKILL.md cuando la tarea encaje:
 
 ## Design
 El look es `nachi-style`. No se carga junto con otras paletas.
-- `nachi-style/`: tokens, vidrio, componentes, prohibiciones
+- `nachi-style/`: base Resto, tokens, componentes, vidrio flotante, un acento por app, prohibiciones
 - `emil-design-eng/`: motion de un componente, sin pisar los tokens
 - `taste-skill/`: no redefine la paleta
 - `vercel-ui/`: solo si el proyecto pidió Geist

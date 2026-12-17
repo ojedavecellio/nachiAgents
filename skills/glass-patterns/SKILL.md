@@ -1,50 +1,58 @@
 ---
 name: glass-patterns
-description: Vidrio de nachi-style. Nav, pastillas, overlays y barras flotantes con backdrop-filter, silver-rim y useGSAP. No es liquid glass ni feDisplacementMap. Leé nachi-style para saber dónde el vidrio está permitido.
+description: Vidrio de nachi-style (base Resto), solo en capas flotantes sobre el contenido: nav, panel, bottom sheet, dialog, menu, hint chip, barras sticky. Receta CSS con fallback opaco y animacion con useGSAP. No es liquid glass ni feDisplacementMap.
 ---
 
 # Vidrio
 
-El look y las reglas están en `nachi-style`. Esta skill es la receta
-CSS y cómo se anima. El vidrio está permitido cuando es chrome. No
-cuando decora una card, un artículo o el fondo de la página.
+El look y las reglas estan en `nachi-style`. El vidrio es parte de
+la base, solo en capas flotantes sobre el contenido. No cuando
+decora una card, un articulo o el fondo de la pagina.
 
 No uses `feDisplacementMap`, mapas de displacement, ni el demo de
-"liquid glass". Eso quedó afuera: es un efecto de más, y se rompe
-distinto en cada browser.
+"liquid glass".
 
-## Dónde
+## Donde
 
-Sí: nav flotante, pastilla, overlay, menú, popover, barra de contacto
-o de compra que flota, control sobre foto o video.
+Si: nav flotante, panel, bottom sheet, dialog, menu, popover, hint
+chip, header sticky o barra inferior, barra de contacto o de compra
+que flota.
 
 No: cards de contenido, dashboards, secciones enteras, el fondo de
-la página, tres capas apiladas, borde violeta, neón.
+la pagina, tres capas apiladas, borde violeta, neon.
 
-La carta va sobre superficie sólida (`bg-elevated`).
+La card va solida: `#050505`, borde blanco 10%, radio 16px.
 
 ## Receta
 
-Clases en `styles/nachi.css`: `glass-nav` o `glass-chrome`, más
-`silver-rim`, más `pill` si es una pastilla.
+Clases en `styles/nachi.css`:
 
-- Desenfoque 16 px en la nav, 18 px en el chrome.
-- Saturación apenas arriba de 1.
-- Brillo fino arriba: `inset 0 1px 0`.
-- Fondo bajo (blanco al 7% en oscuro). En claro, subí la opacidad
-  (el CSS ya lo hace con `data-theme="light"`) para que se lea.
+| Clase | Uso |
+| --- | --- |
+| `glass-panel` | Panel, bottom sheet, dialog. `rgba(12,12,12,0.62)`, blur 24px, saturate 140%, borde blanco 12%, brillo arriba, sombra del panel |
+| `glass-nav` | Nav flotante o header sticky. `rgba(0,0,0,0.55)`, blur 18px, saturate 130%, borde blanco 8% |
+| `glass-chrome` | Barras flotantes. Igual que la nav, borde blanco 10% |
+| `glass-chip` | Hint chip y pastillas flotantes. `rgba(0,0,0,0.45)`, blur 14px, borde blanco 10% |
+
+- Maximo dos capas de vidrio visibles a la vez.
+- El blur va siempre con borde fino y brillo arriba.
 - Siempre `-webkit-backdrop-filter` junto con `backdrop-filter`.
   Sin el prefijo, Safari no desenfoca.
+- Fallback sin soporte: `#050505` en el panel, `rgba(0,0,0,0.85)`
+  en el resto. Ya esta en el CSS.
+- `.silver-rim` quedo de v2 por compatibilidad: hoy es solo un borde
+  fino.
 
-No animes `backdrop-filter`. No apiles más de una capa de vidrio en
-el mismo rincón. Máximo unas pocas piezas de vidrio en pantalla.
+No animes `backdrop-filter`.
 
-## Animación
+## Animacion
 
 `useGSAP` de `@gsap/react`. No `useLayoutEffect` ni `gsap.context`.
+Curva de Resto: `expo.out` en GSAP, cerca de
+`cubic-bezier(0.16, 1, 0.3, 1)`.
 
 La pieza nace visible. No arranques en `opacity: 0`. Un desplazamiento
-corto está bien. Si es el hero o el LCP, ni siquiera lo bajes de
+corto esta bien. Si es el hero o el LCP, ni siquiera lo bajes de
 opacidad en el CSS.
 
 ```tsx
@@ -65,14 +73,14 @@ export function FloatingBar({ children }: { children: React.ReactNode }) {
       gsap.fromTo(
         ref.current,
         { y: 12 },
-        { y: 0, duration: 0.28, ease: "power3.out" },
+        { y: 0, duration: 0.38, ease: "expo.out" },
       );
     },
     { scope: ref, dependencies: [reduced] },
   );
 
   return (
-    <div ref={ref} className="glass-chrome silver-rim pill">
+    <div ref={ref} className="glass-chrome pill">
       {children}
     </div>
   );

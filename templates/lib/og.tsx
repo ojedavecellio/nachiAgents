@@ -15,8 +15,8 @@ export function OgImage({ title, eyebrow }: OgImageInput) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
-          background: "#07080a",
-          color: "#f2f2f0",
+          background: "#000000",
+          color: "#ffffff",
           padding: 72,
         }}
       >
@@ -25,7 +25,7 @@ export function OgImage({ title, eyebrow }: OgImageInput) {
             style={{
               fontSize: 22,
               letterSpacing: 1.5,
-              color: "#9aa4ae",
+              color: "rgba(255,255,255,0.4)",
               marginBottom: 16,
             }}
           >
@@ -36,8 +36,8 @@ export function OgImage({ title, eyebrow }: OgImageInput) {
           style={{
             fontSize: 68,
             fontWeight: 500,
-            letterSpacing: -1.5,
-            lineHeight: 1.1,
+            letterSpacing: -3,
+            lineHeight: 0.95,
             maxWidth: 900,
           }}
         >
