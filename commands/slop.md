@@ -7,15 +7,15 @@ Leé `nachi-style` si todavía no lo leíste en esta sesión. Después
 corrés estos greps en el repo, fuera de `node_modules`, `.git` y
 `.next`. Reportá archivo y línea. No arregles sin que Nacho lo pida.
 
-El vidrio no es slop por existir. Es slop si rompe las reglas:
-card de contenido, fondo de página, tres capas, borde violeta, neón,
-o `opacity: 0` en el hero. `glass-nav`, `glass-chrome`, `silver-rim`
-y `pill` en nav, pastilla, overlay o barra flotante están bien.
+El vidrio es parte de la base solo en capas flotantes. Es slop si
+está en una card de contenido, en el fondo, en todas las cards o en
+más de dos capas a la vez. `glass-panel`, `glass-nav`,
+`glass-chrome` y `glass-chip` en capas flotantes están bien.
 
 ```bash
 rg -n -e $'\u2014' -e $'\u2013' -g '!node_modules/**' -g '!.git/**' -g '!.next/**'
 
-rg -n 'border-l(-[0-9]|-[a-z]+)?' -g '*.tsx' -g '*.css' -g '!node_modules/**'
+rg -n 'border-l(-[0-9]|-[a-z]+)?|border-inline-start|box-?[sS]hadow:[^;\n]*inset|shadow-\[inset|(::before|before:)' -g '*.tsx' -g '*.css' -g '!node_modules/**'
 
 rg -n 'bg-clip-text|from-(purple|violet|indigo|fuchsia|sky|blue|cyan)-|to-(purple|violet|indigo|fuchsia|sky|blue|cyan)-' -g '*.tsx' -g '*.css' -g '!node_modules/**'
 
@@ -36,11 +36,23 @@ Además, a ojo en headings (`h1`, `h2`, `h3`, títulos de página):
 - Ventana falsa de Mac (los tres puntitos de tráfico).
 - "Unlock", "Elevate", "Seamless", "Effortless".
 
+Además, a ojo en la UI de producto:
+
+- Modales anidados, o un modal que la tarea no necesitaba.
+- Copy de relleno, subtítulos de más o cards de stats decorativas.
+- Badges de estado en cada fila, incluido un "OK" verde.
+- Filas de lista que no se pueden clickear enteras.
+- Skeletons que no copian el layout final, o pantallas sin
+  `loading`, `empty`, `error` o `disabled`.
+
 Salida, corta:
 
 **Slop:** cada hallazgo, con archivo y por qué cae en la lista.
 
-**Vidrio ok:** piezas que sí cumplen la receta, en una línea. Si no
-hay, no inventes la sección.
+**Acento:** cada app tiene un solo acento, `--accent`. Si ves más
+de un color de acento en la misma app, es hallazgo.
+
+**Vidrio ok:** piezas flotantes que sí cumplen la receta, en una
+línea. Si no hay, no inventes la sección.
 
 **No toqué:** dejá claro que no editaste nada.

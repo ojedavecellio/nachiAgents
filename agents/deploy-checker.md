@@ -99,11 +99,13 @@ Buscar `openGraph`, `og:image`, `ImageResponse`, `app/api/og`.
 
 Corré el mismo pase que la skill `slop` (greps de em dash, en dash,
 `border-l` en cards, degradés violeta o celeste, texto con degradé,
-vidrio que no es chrome, `opacity: 0` en el hero, "Unlock / Elevate /
+vidrio fuera de capas flotantes, `opacity: 0` en el hero, "Unlock / Elevate /
 Seamless / Effortless", emojis en headings, testimonios inventados).
 
-El vidrio bien hecho (nav, pastilla, overlay, barra flotante) no es
-hallazgo. Los hits van a **Verificar manualmente** si están en una
+El vidrio en capas flotantes (nav, panel, diálogo, menú, hint chip,
+barras sticky) es parte de la base y no es hallazgo. Sí lo es en
+cards de contenido o en el fondo, igual que más de un acento en la
+misma app. Los hits van a **Verificar manualmente** si están en una
 página pública, o a **Nice to have** si no. No bloquean el build por
 sí solos. No los arregles en este pase.
 

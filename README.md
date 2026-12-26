@@ -9,6 +9,38 @@ npx github:ojedavecellio/nachiAgents
 
 Cursor ejecuta. Lee la skill que corresponde y hace el trabajo.
 
+## v2.1.1: UI de producto
+
+- Checklist corto de UI de producto en `nachi-style`: sin modales
+  anidados, copy directo, badges solo para excepciones, filas
+  clickeables, skeletons fieles y los 4 estados.
+- App pública o crítica: si existe `verify.md`, se corre end-to-end
+  antes de decir listo.
+- `/slop` también busca barras de acento hechas con `box-shadow`
+  inset o `::before`.
+- Se borra el `taste-skill` que venía copiado en el kit. `install.sh` lo saca de los
+  repos que ya lo tenían.
+
+## v2.1: base Resto
+
+- `nachi-style` pasa a usar como base el diseño de la app Resto
+  (ojedavecellio/resto): negro puro, tipo blanco grande y apretado,
+  grises en blanco a baja opacidad, atmósfera de brillo, vignette y
+  grano, springs y la curva `cubic-bezier(0.16, 1, 0.3, 1)`.
+- `styles/nachi.css` con los tokens exactos de Resto. Solo oscuro.
+  Los nombres de v2 (`--silver`, `--bg-elevated`, `.silver-rim`)
+  siguen por compatibilidad, sin plata.
+- Base fija: negro y grises, Geist, springs y vidrio solo en capas
+  flotantes (`.glass-panel`, `.glass-nav`, `.glass-chrome`,
+  `.glass-chip`, con fallback opaco).
+- Acento: uno por app, en la variable `--accent` (default blanco).
+  Cada proyecto define el suyo. No hay paleta fija.
+- Componentes al look Resto: botón blanco con radio 8px, cards
+  sólidas (`#050505`, borde blanco 10%, radio 16px), diálogo y nav
+  de vidrio porque flotan, atmósfera `.veil`, OG en negro y blanco.
+- Prohibiciones de siempre, más: sin flechas en botones, sin look
+  Vercel ni look Fredy.
+
 ## v2
 
 - Look `nachi-style`: tokens oscuro/claro, tipo, una escala de radios
@@ -67,7 +99,7 @@ nachiAgents/
 ├── agents/
 ├── skills/                  ← nachi-style, glass-patterns, ...
 ├── commands/                ← /audit, /ship, /memory, /og, /slop
-└── .cursor/skills/          ← emil-design-eng, taste-skill
+└── .cursor/skills/          ← emil-design-eng
 ```
 
 ## Archivos base
@@ -104,8 +136,8 @@ Apunta a `.cursor/skills/`.
 
 | Skill | Trigger |
 | --- | --- |
-| `nachi-style/` | Look default. Reemplaza a hallmark |
-| `glass-patterns/` | Receta de vidrio y `useGSAP` |
+| `nachi-style/` | Look default, base Resto. Reemplaza a hallmark |
+| `glass-patterns/` | Vidrio en capas flotantes y `useGSAP` |
 | `security-review/` | RLS, zod, headers |
 | `git-commits/` | Conventional Commits. `cyp` |
 | `nextjs-audit/` | Audit Next + Supabase, lo despacha `/audit` |

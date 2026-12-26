@@ -28,7 +28,7 @@ export function Reveal({ children, className, priority = false }: RevealProps) {
         gsap.fromTo(
           ref.current,
           { y: 8 },
-          { y: 0, duration: 0.52, ease: "power3.out" },
+          { y: 0, duration: 0.52, ease: "expo.out" },
         );
         return;
       }
@@ -39,7 +39,7 @@ export function Reveal({ children, className, priority = false }: RevealProps) {
         {
           y: 0,
           duration: 0.52,
-          ease: "power3.out",
+          ease: "expo.out",
           scrollTrigger: {
             trigger: ref.current,
             start: "top 88%",
