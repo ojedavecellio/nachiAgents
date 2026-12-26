@@ -73,6 +73,7 @@ install_playbook() {
 }
 
 rm -rf "$TARGET/.cursor/skills/hallmark"
+rm -rf "$TARGET/.cursor/skills/taste-skill"
 rm -f "$TARGET/.cursor/skills/glass-patterns/references/liquid-glass-implementation.md"
 cp -R "$SRC"/skills/. "$TARGET/.cursor/skills/"
 
@@ -93,7 +94,6 @@ done
 cp "$SRC/templates/cursor-rules/nachiagents.mdc" "$TARGET/.cursor/rules/nachiagents.mdc"
 
 copy_skill ".cursor/skills/emil-design-eng" "$TARGET/.cursor/skills/emil-design-eng"
-copy_skill ".cursor/skills/taste-skill" "$TARGET/.cursor/skills/taste-skill"
 
 if [ -f "$SRC/.cursor/skills/design-README.md" ]; then
   cp "$SRC/.cursor/skills/design-README.md" "$TARGET/.cursor/skills/design-README.md"

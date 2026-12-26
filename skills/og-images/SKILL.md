@@ -33,8 +33,7 @@ Inventario máximo:
 Nada más. Sin nav, sin tres feature cards, sin párrafo, sin CTA,
 sin mockup del site.
 
-**Design Read** (una línea, antes de codear), mismo espíritu que
-`taste-skill`:
+**Design Read** (una línea, antes de codear):
 
 > "Card editorial, wordmark arriba-izquierda, titular 72px a la
 > izquierda, acento de la marca en una barra, fondo del sitio no

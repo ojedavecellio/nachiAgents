@@ -15,7 +15,7 @@ más de dos capas a la vez. `glass-panel`, `glass-nav`,
 ```bash
 rg -n -e $'\u2014' -e $'\u2013' -g '!node_modules/**' -g '!.git/**' -g '!.next/**'
 
-rg -n 'border-l(-[0-9]|-[a-z]+)?' -g '*.tsx' -g '*.css' -g '!node_modules/**'
+rg -n 'border-l(-[0-9]|-[a-z]+)?|border-inline-start|box-?[sS]hadow:[^;\n]*inset|shadow-\[inset|(::before|before:)' -g '*.tsx' -g '*.css' -g '!node_modules/**'
 
 rg -n 'bg-clip-text|from-(purple|violet|indigo|fuchsia|sky|blue|cyan)-|to-(purple|violet|indigo|fuchsia|sky|blue|cyan)-' -g '*.tsx' -g '*.css' -g '!node_modules/**'
 
@@ -35,6 +35,15 @@ Además, a ojo en headings (`h1`, `h2`, `h3`, títulos de página):
   precios + FAQ, repetida sin decisión.
 - Ventana falsa de Mac (los tres puntitos de tráfico).
 - "Unlock", "Elevate", "Seamless", "Effortless".
+
+Además, a ojo en la UI de producto:
+
+- Modales anidados, o un modal que la tarea no necesitaba.
+- Copy de relleno, subtítulos de más o cards de stats decorativas.
+- Badges de estado en cada fila, incluido un "OK" verde.
+- Filas de lista que no se pueden clickear enteras.
+- Skeletons que no copian el layout final, o pantallas sin
+  `loading`, `empty`, `error` o `disabled`.
 
 Salida, corta:
 

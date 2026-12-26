@@ -50,6 +50,5 @@ Leer y seguir el SKILL.md cuando la tarea encaje:
 El look es `nachi-style`. No se carga junto con otras paletas.
 - `nachi-style/`: base Resto, tokens, componentes, vidrio flotante, un acento por app, prohibiciones
 - `emil-design-eng/`: motion de un componente, sin pisar los tokens
-- `taste-skill/`: no redefine la paleta
 - `vercel-ui/`: solo si el proyecto pidió Geist
-- Impeccable: `npx impeccable install`, pase de polish aparte (`/polish`, `/critique`, `/bolder`)
+- Impeccable: `npx impeccable install`, pase de polish aparte (`/impeccable polish`, `/impeccable critique`, `/impeccable bolder`)
