@@ -305,5 +305,37 @@ es-AR. Sin em dash.
 - Look Fredy: acento rojo, tipografias de matriz de puntos, mascota
   de puntos, botones pastilla altos.
 - Las franjas violeta y celeste del logo de slad.
+- Modales anidados, o un modal si la tarea no necesita interrumpir.
+  Resolvelo inline o en la misma vista.
+- Copy de UI poético o de relleno.
+- Emojis como íconos de UI. Usá íconos de línea.
+- Puntos "live" falsos en cosas que no están en vivo.
+- Caracteres decorativos (`§ 1`, `01 / 02`). Kickers de marketing
+  genéricos ("Features", "Why us"). La etiqueta en mayúsculas de
+  Resto no cuenta.
+- Cards con degradé.
+
+## UI de producto
+
+- Borrá subtítulos de más, ayuda bajo campos obvios, banners de
+  bienvenida de relleno y cards de stats decorativas.
+- El botón nombra la acción exacta (`Enviar invitación`,
+  `Archivar`), nunca `Submit`, `OK` o `Confirm`. Acción y
+  objeto, en 2 a 4 palabras.
+- Badges de estado solo para excepciones que piden atención. Nunca
+  un "OK" verde en cada fila.
+- Pocos tamaños de tipo, con jerarquía de 3 niveles. El mismo
+  control para ajustes idénticos. Scrollbars finas.
+- `Outer radius = Inner radius + Padding`. `Label gap < Group gap`.
+  Padding de botón: `Horizontal = 2 x Vertical`.
+- Cero layout shift: imágenes con `width`/`height` o
+  `aspect-ratio`, o sacalas si no suman.
+- La fila entera de una lista es clickeable, no un `Ver` chico a
+  la derecha.
+- Patrones de apps reales: barra sticky abajo con el total y la
+  acción principal, en el checkout mobile.
+- El skeleton copia la forma del layout final.
+- Cubrí los 4 estados: `loading`, `empty`, `error`, `disabled`.
+- El hero se lee en 3 segundos.
 
 Para cazarlos en el repo: `/slop`.

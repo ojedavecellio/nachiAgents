@@ -83,7 +83,7 @@ el brief lo pide (crema editorial, colores de app iOS, marca de un
 cliente). No se improvisa.
 
 `emil-design-eng` es solo el motion de un componente, y no pisa
-estos tokens. `taste-skill` no redefine la paleta. `vercel-ui` no
+estos tokens. `vercel-ui` no
 es el look default y no es el Vercel UI SDK.
 
 ## Prohibiciones
@@ -114,6 +114,7 @@ No van como default. Huelen a página hecha por IA.
 - Look Vercel (grillas o fondos blueprint, texto con degradé) o look
   Fredy (acento rojo, tipografías de matriz de puntos, mascota de
   puntos).
+- Modales anidados. Copy de UI de relleno. Emojis como íconos de UI.
 
 ## Animaciones
 
@@ -215,6 +216,8 @@ CSS de tokens es `styles/nachi.css`, importado desde
 Mínimo, no cero. Auth, pagos, lógica de negocio core, decisiones
 irreversibles: sí. UI y componentes visuales: no, salvo un tema
 sensible.
+
+App pública o crítica: si existe `verify.md`, corrélo end-to-end antes de decir listo.
 
 ## Recommended tools
 

@@ -9,6 +9,18 @@ npx github:ojedavecellio/nachiAgents
 
 Cursor ejecuta. Lee la skill que corresponde y hace el trabajo.
 
+## v2.1.1: UI de producto
+
+- Checklist corto de UI de producto en `nachi-style`: sin modales
+  anidados, copy directo, badges solo para excepciones, filas
+  clickeables, skeletons fieles y los 4 estados.
+- App pública o crítica: si existe `verify.md`, se corre end-to-end
+  antes de decir listo.
+- `/slop` también busca barras de acento hechas con `box-shadow`
+  inset o `::before`.
+- Se borra el `taste-skill` que venía copiado en el kit. `install.sh` lo saca de los
+  repos que ya lo tenían.
+
 ## v2.1: base Resto
 
 - `nachi-style` pasa a usar como base el diseño de la app Resto
@@ -87,7 +99,7 @@ nachiAgents/
 ├── agents/
 ├── skills/                  ← nachi-style, glass-patterns, ...
 ├── commands/                ← /audit, /ship, /memory, /og, /slop
-└── .cursor/skills/          ← emil-design-eng, taste-skill
+└── .cursor/skills/          ← emil-design-eng
 ```
 
 ## Archivos base
