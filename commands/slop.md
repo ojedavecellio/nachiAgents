@@ -26,6 +26,8 @@ rg -n 'opacity-0|autoAlpha:\s*0' -g '*.tsx' -g '!node_modules/**'
 rg -ni '\b(Unlock|Elevate|Seamless|Effortless|Supercharge|Get Started)\b|no es solo|not just' -g '*.tsx' -g '*.md' -g '!node_modules/**'
 
 rg -ni '✨|\bSparkles\b|Oops|Something went wrong|Algo salió mal' -g '*.tsx' -g '*.jsx' -g '*.ts' -g '!node_modules/**'
+
+rg -n '●' -g '!node_modules/**' -g '!.git/**' -g '!.next/**'
 ```
 
 Además, a ojo en headings (`h1`, `h2`, `h3`, títulos de página):
@@ -48,6 +50,8 @@ Además, a ojo en la UI de producto:
   `loading`, `empty`, `error` o `disabled`.
 - Pantallas o tabs con títulos, divisores, botones o anchos distintos, o más de un botón primario.
 - Bordes anidados (cajas dentro de cajas) o fade-in lento al cargar.
+- Puntos de color (`●`) adelante de títulos, encabezados o etiquetas
+  de estado, sin excepciones (ni "en vivo" ni "Escuchando").
 - Números que no van a la derecha con `tabular-nums`, o errores sin causa y acción.
 
 Salida, corta:

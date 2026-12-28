@@ -105,14 +105,11 @@ en negro y grises.
 
 Uso:
 
-- Solo en cosas chicas: un marcador, un punto de estado, una
-  etiqueta seleccionada, un anillo fino, una serie chica de un
-  grafico.
+- Solo en cosas chicas: un marcador, una etiqueta seleccionada,
+  un anillo fino, una serie chica de un grafico.
 - Nunca fondos de pantalla, nunca degrades grandes, nunca texto de
   cuerpo.
 - El boton primario sigue blanco.
-- Un punto de acento de 4px puede ir antes de una etiqueta, nunca
-  como barra vertical al costado de una card.
 - Nada de rojo (es de Fredy).
 - Un solo acento. No sumes un segundo color para estados: usa los
   grises y el blanco.
@@ -314,7 +311,9 @@ es-AR. Sin em dash.
   ("Oops! Something went wrong"): decí la causa real y la acción.
 - Fade-in lento al cargar la página: el contenido inicial se pinta
   ya. Los reveals de GSAP al hacer scroll siguen valiendo.
-- Puntos "live" falsos en cosas que no están en vivo.
+- Cero puntos de color (`●`) adelante de títulos, encabezados o
+  etiquetas de estado, sin excepciones (ni siquiera para estados
+  "en vivo" o "Escuchando").
 - Caracteres decorativos (`§ 1`, `01 / 02`). Kickers de marketing
   genéricos ("Features", "Why us"). La etiqueta en mayúsculas de
   Resto no cuenta.

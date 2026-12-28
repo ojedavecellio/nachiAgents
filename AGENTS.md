@@ -116,6 +116,9 @@ No van como default. Huelen a página hecha por IA.
   puntos).
 - Modales anidados. Copy de UI de relleno. Emojis como íconos de UI
   o sparkles, toasts para cambios obvios, errores genéricos y jerga técnica.
+- Puntos de color (`●`) adelante de títulos, encabezados o etiquetas
+  de estado, sin excepciones (ni siquiera para estados "en vivo" o
+  "Escuchando").
 
 ## Animaciones
 
