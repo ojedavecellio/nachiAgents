@@ -9,6 +9,10 @@ npx github:ojedavecellio/nachiAgents
 
 Cursor ejecuta. Lee la skill que corresponde y hace el trabajo.
 
+## v2.1.2: UI anti-slop, partes 3 y 4
+
+- Reglas anti-slop de las partes 3 y 4, compactas, en `nachi-style`, `AGENTS.md` y `/slop`.
+
 ## v2.1.1: UI de producto
 
 - Checklist corto de UI de producto en `nachi-style`: sin modales
