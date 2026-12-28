@@ -295,12 +295,12 @@ es-AR. Sin em dash.
 - Vidrio en el contenido, en el fondo o en todas las cards. Blur en
   todo.
 - Mas de un acento en la misma app.
-- Flechas o iconos adentro de botones.
+- Flechas o iconos adentro de botones (salvo el ícono de link externo si sale del sitio).
 - Ventana falsa de Mac, metricas inventadas, badges "New" o
   "Popular" falsos, slogans vacios, "no es solo X, es Y".
-- Emojis en headings. "Unlock", "Elevate", "Seamless", "Effortless".
-  Testimonios inventados.
-- Look Vercel: grillas o fondos blueprint, texto con degrade,
+- Emojis en headings. Buzzwords de IA ("Unlock", "Elevate", "Seamless",
+  "Effortless", "Supercharge") o jerga técnica. Testimonios inventados.
+- Look Vercel: grillas, papel cuadriculado o fondos blueprint, texto con degrade,
   bordes hairline grises por todos lados.
 - Look Fredy: acento rojo, tipografias de matriz de puntos, mascota
   de puntos, botones pastilla altos.
@@ -308,7 +308,12 @@ es-AR. Sin em dash.
 - Modales anidados, o un modal si la tarea no necesita interrumpir.
   Resolvelo inline o en la misma vista.
 - Copy de UI poético o de relleno.
-- Emojis como íconos de UI. Usá íconos de línea.
+- Emojis como íconos de UI, ni sparkles (✨). Usá íconos de línea.
+  Fotos falsas ilustradas o con degradé donde va una foto real.
+- Toasts para cambios que ya se ven (un switch). Errores genéricos
+  ("Oops! Something went wrong"): decí la causa real y la acción.
+- Fade-in lento al cargar la página: el contenido inicial se pinta
+  ya. Los reveals de GSAP al hacer scroll siguen valiendo.
 - Puntos "live" falsos en cosas que no están en vivo.
 - Caracteres decorativos (`§ 1`, `01 / 02`). Kickers de marketing
   genéricos ("Features", "Why us"). La etiqueta en mayúsculas de
@@ -322,16 +327,22 @@ es-AR. Sin em dash.
 - El botón nombra la acción exacta (`Enviar invitación`,
   `Archivar`), nunca `Submit`, `OK` o `Confirm`. Acción y
   objeto, en 2 a 4 palabras.
-- Badges de estado solo para excepciones que piden atención. Nunca
-  un "OK" verde en cada fila.
+- Color y badges de estado solo para excepciones que piden atención.
+  Nunca tags de color al azar ni un "OK" verde en cada fila.
 - Pocos tamaños de tipo, con jerarquía de 3 niveles. El mismo
   control para ajustes idénticos. Scrollbars finas.
 - `Outer radius = Inner radius + Padding`. `Label gap < Group gap`.
   Padding de botón: `Horizontal = 2 x Vertical`.
 - Cero layout shift: imágenes con `width`/`height` o
   `aspect-ratio`, o sacalas si no suman.
-- La fila entera de una lista es clickeable, no un `Ver` chico a
-  la derecha.
+- La fila entera de una lista es clickeable, con hover sutil, no un
+  `Ver` chico a la derecha.
+- Una sola app: mismos títulos, divisores, botones y ancho entre
+  pantallas y tabs, con alineación vertical exacta.
+- Un solo botón primario por vista (el resto `outline` o `ghost`).
+  Sin cajas dentro de cajas: alineación y divisores finos.
+- Un solo formato de fechas y números. Columnas numéricas o de
+  precio a la derecha, con `tabular-nums`.
 - Patrones de apps reales: barra sticky abajo con el total y la
   acción principal, en el checkout mobile.
 - El skeleton copia la forma del layout final.

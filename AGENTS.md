@@ -114,7 +114,8 @@ No van como default. Huelen a página hecha por IA.
 - Look Vercel (grillas o fondos blueprint, texto con degradé) o look
   Fredy (acento rojo, tipografías de matriz de puntos, mascota de
   puntos).
-- Modales anidados. Copy de UI de relleno. Emojis como íconos de UI.
+- Modales anidados. Copy de UI de relleno. Emojis como íconos de UI
+  o sparkles, toasts para cambios obvios, errores genéricos y jerga técnica.
 
 ## Animaciones
 
