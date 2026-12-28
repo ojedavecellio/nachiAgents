@@ -9,6 +9,10 @@ npx github:ojedavecellio/nachiAgents
 
 Cursor ejecuta. Lee la skill que corresponde y hace el trabajo.
 
+## v2.1.3: puntos de color sin excepciones
+
+- Cero puntos de color (`●`) adelante de títulos, encabezados o etiquetas de estado, sin excepciones (ni siquiera para estados "en vivo" o "Escuchando").
+
 ## v2.1.2: UI anti-slop, partes 3 y 4
 
 - Reglas anti-slop de las partes 3 y 4, compactas, en `nachi-style`, `AGENTS.md` y `/slop`.
