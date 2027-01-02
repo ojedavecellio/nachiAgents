@@ -9,6 +9,10 @@ npx github:ojedavecellio/nachiAgents
 
 Cursor ejecuta. Lee la skill que corresponde y hace el trabajo.
 
+## v2.1.4: fuente única de reglas UI
+
+- `nachiAgents` reúne todas las reglas de código y diseño: referencias visuales de `sladstudio.com` y `rawtunda.com`, detalles de copy y chequeo end-to-end obligatorio en apps públicas o críticas.
+
 ## v2.1.3: puntos de color sin excepciones
 
 - Cero puntos de color (`●`) adelante de títulos, encabezados o etiquetas de estado, sin excepciones (ni siquiera para estados "en vivo" o "Escuchando").

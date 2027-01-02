@@ -110,7 +110,7 @@ No van como default. Huelen a página hecha por IA.
 - Emojis en headings. "Unlock", "Elevate", "Seamless", "Effortless".
   Testimonios inventados.
 - Las franjas violeta y celeste del logo de slad. Son de esa marca.
-- Flechas o íconos adentro de botones.
+- Flechas o íconos adentro de botones (salvo el ícono de link externo si sale del sitio).
 - Look Vercel (grillas o fondos blueprint, texto con degradé) o look
   Fredy (acento rojo, tipografías de matriz de puntos, mascota de
   puntos).
@@ -209,6 +209,12 @@ Feature-based, no MVC (`components/dominio/`, no `views/` +
 líneas es señal de separar. `.env.example` siempre presente, sin
 valores reales. Los comentarios explican el por qué, no el qué.
 
+Reusá librerías, datos y assets probados en vez de generar todo de
+cero. Cuando haya que elegir, aclarale a Nacho el compromiso entre
+calidad y velocidad. Separá construir de optimizar: hacé pases
+dedicados (velocidad, peso del bundle o de imágenes, polish visual)
+y después verificá end-to-end que no rompieron nada.
+
 Los primitivos viven en `components/ui/` (shadcn, tematizados).
 Las piezas compartidas (`Reveal`, `SmoothScroll`, `SiteFooter`,
 `GlassNav`, `site-metadata`, `og`) las copia el instalador. El
@@ -221,7 +227,7 @@ Mínimo, no cero. Auth, pagos, lógica de negocio core, decisiones
 irreversibles: sí. UI y componentes visuales: no, salvo un tema
 sensible.
 
-App pública o crítica: si existe `verify.md`, corrélo end-to-end antes de decir listo.
+App pública o crítica, o UI compleja (checkout, mapas, catálogos grandes, auth): antes de decir listo y de que Nacho pruebe a mano, corré un chequeo end-to-end de rutas, links y casos borde. Usá `verify.md` o un script liviano; si no hay ninguno, creá uno.
 
 ## Recommended tools
 
