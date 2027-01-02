@@ -16,7 +16,9 @@ solo en capas que flotan sobre el contenido. Cada app elige un solo
 acento.
 
 Base fija: negro y grises, Geist, movimiento con springs y vidrio en
-capas flotantes. El acento no es fijo: lo elige cada app.
+capas flotantes. El acento no es fijo: lo elige cada app. Otras
+referencias visuales: `sladstudio.com` y `rawtunda.com`, con una estética limpia,
+rápida y de vidrio al estilo Apple, sin atarse a una sola plantilla.
 
 Esta skill absorbe el checklist que antes estaba en `hallmark`.
 No hay un segundo pase de look. Si el proyecto ya escribio otra
@@ -293,17 +295,20 @@ es-AR. Sin em dash.
   todo.
 - Mas de un acento en la misma app.
 - Flechas o iconos adentro de botones (salvo el ícono de link externo si sale del sitio).
-- Ventana falsa de Mac, metricas inventadas, badges "New" o
+- Ventana falsa de Mac, metricas inventadas (`10.000+ clientes felices`,
+  `99,9% uptime`), badges "New" o
   "Popular" falsos, slogans vacios, "no es solo X, es Y".
 - Emojis en headings. Buzzwords de IA ("Unlock", "Elevate", "Seamless",
-  "Effortless", "Supercharge") o jerga técnica. Testimonios inventados.
+  "Effortless", "Supercharge") o jerga técnica o interna: usá palabras
+  simples (`Archivos`, `Copias de seguridad`, `Subir archivos`).
+  Testimonios inventados.
 - Look Vercel: grillas, papel cuadriculado o fondos blueprint, texto con degrade,
   bordes hairline grises por todos lados.
 - Look Fredy: acento rojo, tipografias de matriz de puntos, mascota
   de puntos, botones pastilla altos.
 - Las franjas violeta y celeste del logo de slad.
 - Modales anidados, o un modal si la tarea no necesita interrumpir.
-  Resolvelo inline o en la misma vista.
+  Resolvelo inline (por ejemplo con un desplegable) o en la misma vista.
 - Copy de UI poético o de relleno.
 - Emojis como íconos de UI, ni sparkles (✨). Usá íconos de línea.
   Fotos falsas ilustradas o con degradé donde va una foto real.
